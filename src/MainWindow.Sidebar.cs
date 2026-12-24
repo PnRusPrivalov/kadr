@@ -218,6 +218,7 @@ namespace Kadr
             VirtualizingPanel.SetVirtualizationMode(_list, VirtualizationMode.Recycling);
             ScrollViewer.SetCanContentScroll(_list, true);
             _list.SelectionChanged += OnListSelectionChanged;
+            _list.PreviewMouseLeftButtonDown += OnListPreviewMouseLeftButtonDown;
             listHost.Children.Add(_list);
 
             _listEmptyText = Ui.Text(string.Empty, 12.5, FontWeights.Normal, "TextTertiary");
@@ -649,6 +650,27 @@ namespace Kadr
                 return;
             }
             SelectItem(item, _tab == SourceTab.Folder, false);
+        }
+
+        private void OnListPreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ChangedButton != MouseButton.Left) return;
+            var source = e.OriginalSource as DependencyObject;
+            if (source == null) return;
+            ListBoxItem container = ItemsControl.ContainerFromElement(_list, source) as ListBoxItem;
+            if (container == null) return;
+            var item = container.DataContext as ImageItem;
+            if (item == null) return;
+
+            // ListBoxItem в этой панели не фокусируется (Focusable=false), поэтому
+            // штатный механизм ListBox не выбирает строку по клику — делаем это сами.
+            if (_selected != null && PathEquals(_selected.Path, item.Path) && !_loadFailed && _loaded != null)
+            {
+                e.Handled = true;
+                return;
+            }
+            SelectItem(item, _tab == SourceTab.Folder, false);
+            e.Handled = true;
         }
 
         private void SelectItem(ImageItem item, bool addRecent, bool forceReload)

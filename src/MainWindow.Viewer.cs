@@ -99,9 +99,9 @@ namespace Kadr
 
             _imageView = new Image
             {
-                Stretch = Stretch.None,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
+                // Размеры задаются в пикселях изображения (см. LoadCurrentAsync),
+                // а масштаб/поворот/панорама — через RenderTransform.
+                Stretch = Stretch.Uniform,
                 RenderTransformOrigin = new Point(0.5, 0.5),
                 RenderTransform = group,
                 IsHitTestVisible = false,
@@ -118,7 +118,11 @@ namespace Kadr
                 Color = Colors.Black,
                 RenderingBias = RenderingBias.Performance
             };
-            _viewerHost.Children.Add(_imageView);
+            // Canvas не ограничивает желаемый размер ребёнка размером окна,
+            // поэтому Image сохраняет полный размер картинки и не обрезается до масштабирования.
+            _imageCanvas = new Canvas { IsHitTestVisible = false };
+            _imageCanvas.Children.Add(_imageView);
+            _viewerHost.Children.Add(_imageCanvas);
 
             _emptyState = BuildEmptyState();
             _mainArea.Children.Add(_emptyState);
@@ -684,6 +688,8 @@ namespace Kadr
                 _loadFailed = false;
 
                 item.UpdateDimensions(loaded.Width, loaded.Height);
+                _imageView.Width = loaded.Width;
+                _imageView.Height = loaded.Height;
                 _imageView.Source = loaded.Frame;
                 _imageView.Visibility = Visibility.Visible;
                 HideEmptyAndError();
@@ -964,6 +970,11 @@ namespace Kadr
         private void ApplyTransform()
         {
             if (_scaleTransform == null) return;
+            if (_imageCanvas != null && _viewerHost != null && _loaded != null)
+            {
+                Canvas.SetLeft(_imageView, (_viewerHost.ActualWidth - _loaded.Width) / 2.0);
+                Canvas.SetTop(_imageView, (_viewerHost.ActualHeight - _loaded.Height) / 2.0);
+            }
             _scaleTransform.ScaleX = _zoom;
             _scaleTransform.ScaleY = _zoom;
             _rotateTransform.Angle = _rotation;

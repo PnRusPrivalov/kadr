@@ -77,6 +77,7 @@ namespace Kadr
 
         // Видеовыход
         private Image _imageView;
+        private Canvas _imageCanvas;
         private ScaleTransform _scaleTransform;
         private RotateTransform _rotateTransform;
         private TranslateTransform _translateTransform;
