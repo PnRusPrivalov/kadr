@@ -1,7 +1,7 @@
-﻿<#
+<#
 .SYNOPSIS
     Установка, регистрация и удаление просмотрщика изображений «Кадр» (скрипт).
-    Основной способ установки — dist\Kadr-Setup-1.0.exe; этот скрипт даёт те же возможности из командной строки.
+    Основной способ установки — dist\Kadr-Setup-1.1.exe; этот скрипт даёт те же возможности из командной строки.
 
 .DESCRIPTION
     Без ключей устанавливает программу в %LOCALAPPDATA%\Programs\Kadr и создаёт ярлык в меню «Пуск».
@@ -381,7 +381,7 @@ public static class KadrUCHash {
 # ── Запись в «Установка и удаление программ» ────────────────────────────────
 if (-not (Test-Path $uninstallKey)) { New-Item -Path $uninstallKey -Force | Out-Null }
 Set-ItemProperty -Path $uninstallKey -Name 'DisplayName' -Value 'Кадр — просмотр изображений'
-Set-ItemProperty -Path $uninstallKey -Name 'DisplayVersion' -Value '1.0'
+Set-ItemProperty -Path $uninstallKey -Name 'DisplayVersion' -Value '1.1'
 Set-ItemProperty -Path $uninstallKey -Name 'Publisher' -Value 'Кадр'
 Set-ItemProperty -Path $uninstallKey -Name 'DisplayIcon' -Value "$targetExe,0"
 Set-ItemProperty -Path $uninstallKey -Name 'InstallLocation' -Value $installDir

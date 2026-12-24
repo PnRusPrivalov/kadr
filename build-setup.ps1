@@ -1,4 +1,4 @@
-# Builds the self-contained installer dist\Kadr-Setup-1.0.exe (Kadr.exe is embedded as a resource)
+# Builds the self-contained installer dist\Kadr-Setup-1.1.exe (Kadr.exe is embedded as a resource)
 # and copies it to the destination folder (D:\ by default).
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File build-setup.ps1 [-DestDir D:\] [-NoCopy]
 param(
@@ -13,7 +13,7 @@ $payload = Join-Path $distDir 'Kadr.exe'
 $iconPath = Join-Path $root 'assets\kadr.ico'
 $manifest = Join-Path $root 'assets\app.manifest'
 $setupSrc = Join-Path $root 'setup\Setup.cs'
-$outExe = Join-Path $distDir 'Kadr-Setup-1.0.exe'
+$outExe = Join-Path $distDir 'Kadr-Setup-1.1.exe'
 
 if (-not (Test-Path -LiteralPath $payload)) { throw 'dist\Kadr.exe not found. Run build.ps1 first.' }
 if (-not (Test-Path -LiteralPath $setupSrc)) { throw 'setup\Setup.cs not found.' }
@@ -53,7 +53,7 @@ $info = Get-Item -LiteralPath $outExe
 Write-Host ("Build OK: {0} ({1:N0} bytes)" -f $info.FullName, $info.Length)
 
 if (-not $NoCopy -and $DestDir) {
-    $dest = Join-Path $DestDir 'Kadr-Setup-1.0.exe'
+    $dest = Join-Path $DestDir 'Kadr-Setup-1.1.exe'
     try {
         Copy-Item -LiteralPath $outExe -Destination $dest -Force
         Write-Host ("Copied to: {0}" -f $dest)
