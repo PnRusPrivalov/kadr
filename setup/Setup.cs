@@ -22,8 +22,8 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Кадр")]
 [assembly: AssemblyProduct("Кадр")]
 [assembly: AssemblyCopyright("© 2026 Кадр. Лицензия MIT.")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace KadrSetup
 {
@@ -34,7 +34,7 @@ namespace KadrSetup
         public const string ProgId = "Kadr.Image";
         public const string PayloadResource = "KadrPayload.exe";
         public const string DisplayName = "Кадр — просмотр изображений";
-        public const string Version = "1.0";
+        public const string Version = "1.1";
 
         public static readonly string[] Extensions = new string[]
         {
