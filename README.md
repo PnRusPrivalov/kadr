@@ -3,8 +3,8 @@
 Бесплатный для личного использования просмотрщик изображений для Windows 10/11 с современным интерфейсом на русском языке.
 Без рекламы, всплывающих окон, телеметрии и сетевых запросов — программа полностью работает офлайн.
 
-- Один исполняемый файл `dist\Kadr.exe` (около 260 КБ), не требующий установленных фреймворков, кроме встроенного в Windows .NET Framework 4.8.
-- Установщик `Kadr-Setup-1.3.exe` (`dist\Kadr-Setup-1.3.exe`): ставит программу в профиль пользователя, создаёт ярлыки и делает «Кадр» программой по умолчанию для изображений.
+- Один исполняемый файл `dist\Kadr.exe` (около 620 КБ), не требующий установленных фреймворков, кроме встроенного в Windows .NET Framework 4.8.
+- Установщик `Kadr-Setup-1.3.1.exe` (`dist\Kadr-Setup-1.3.1.exe`): ставит программу в профиль пользователя, создаёт ярлыки и делает «Кадр» программой по умолчанию для изображений.
 - Лицензия — только для личного (некоммерческого) использования; исходный код не публикуется.
 - Тёмная и светлая темы, собственный заголовок окна, скруглённые элементы.
 - Настройки хранятся локально в `%APPDATA%\Kadr\settings.ini`.
@@ -13,8 +13,8 @@
 
 | Файл | Размер | Описание |
 | --- | --- | --- |
-| [**Kadr-Setup-1.3.exe**](https://github.com/PnRusPrivalov/kadr/raw/refs/heads/main/dist/Kadr-Setup-1.3.exe) | 327 КБ | **Установщик** для Windows 10/11: ставит «Кадр» в профиль пользователя, создаёт ярлык в меню «Пуск», добавляет запись в «Установленные приложения» и делает программу открываемой по умолчанию для изображений. Права администратора не нужны. |
-| [**Kadr.exe**](https://github.com/PnRusPrivalov/kadr/raw/refs/heads/main/dist/Kadr.exe) | 256 КБ | **Портативная версия** одним файлом — скачайте и запустите, установка не требуется. |
+| [**Kadr-Setup-1.3.1.exe**](https://github.com/PnRusPrivalov/kadr/raw/refs/heads/main/dist/Kadr-Setup-1.3.1.exe) | 693 КБ | **Установщик** для Windows 10/11: ставит «Кадр» в профиль пользователя, создаёт ярлык в меню «Пуск», добавляет запись в «Установленные приложения» и делает программу открываемой по умолчанию для изображений. Права администратора не нужны. |
+| [**Kadr.exe**](https://github.com/PnRusPrivalov/kadr/raw/refs/heads/main/dist/Kadr.exe) | 622 КБ | **Портативная версия** одним файлом — скачайте и запустите, установка не требуется. |
 
 Программа распространяется по лицензии «только для личного использования» — подробности в разделе [Лицензия](#лицензия).
 
@@ -42,7 +42,7 @@
 - Режимы «Вписать в окно» (`0`) и «100 %» (`1`), двойной клик по изображению переключает их.
 - Поворот изображения на 90° (`R` / `Shift+R`) с сохранением в файл: поворот остаётся после закрытия и повторного открытия программы.
 - Обрезка изображения (`C`): выделите область мышью и нажмите «Обрезать» или `Enter`; `Esc` — отмена. Результат сохраняется в файл.
-- Поворот и обрезка изменяют сам файл (исходное изображение перезаписывается). Для JPG, PNG, GIF, BMP, TIFF и JPEG XR изменения сохраняются; у анимированного GIF сохраняются все кадры. Для ICO, WebP, AVIF и HEIC/HEIF изменить файл нельзя — программа покажет уведомление.
+- Поворот и обрезка изменяют сам файл (исходное изображение перезаписывается). Для JPG, PNG, GIF, BMP, TIFF, WebP и JPEG XR изменения сохраняются; у анимированного GIF сохраняются все кадры, у анимированного WebP — только первый кадр. Для ICO, AVIF и HEIC/HEIF изменить файл нельзя — программа покажет уведомление.
 - Анимация GIF (с учётом задержек кадров).
 - Автоматический учёт EXIF-ориентации: фотографии с телефонов открываются правильно повёрнутыми.
 - Аккуратные состояния «пусто» и «не удалось открыть» с подсказками и быстрыми действиями.
@@ -51,6 +51,7 @@
 ### Форматы
 JPEG (`.jpg`, `.jpeg`, `.jpe`, `.jfif`), PNG, GIF, BMP, TIFF, ICO, WebP, AVIF, HEIC/HEIF, JPEG XR (`.jxr`, `.wdp`, `.hdp`).
 Изображения декодируются системным компонентом Windows Imaging Component (WIC): базовые форматы (JPEG, PNG, GIF, BMP, TIFF, ICO) работают всегда, а WebP, AVIF, HEIC и JPEG XR — если в Windows установлены соответствующие расширения/кодеки.
+Сохранение WebP после поворота и обрезки выполняется встроенной библиотекой libwebp и не зависит от установленных кодеков: файл без потерь (lossless) остаётся без потерь, файл с потерями перекодируется с высоким качеством (95), прозрачность сохраняется.
 
 ### Полный экран и слайд-шоу
 - `F11` — полноэкранный режим; панель инструментов и строка состояния автоматически скрываются, пока вы не двигаете мышь. `Esc` или `F11` — выход.
@@ -111,9 +112,9 @@ JPEG (`.jpg`, `.jpeg`, `.jpe`, `.jfif`), PNG, GIF, BMP, TIFF, ICO, WebP, AVIF, H
 
 ### Установщик (рекомендуется)
 
-Готовый установщик сохранён на диске D: — **`D:\Kadr-Setup-1.3.exe`** (копия — `dist\Kadr-Setup-1.3.exe`). Права администратора не нужны: программа устанавливается в профиль пользователя.
+Готовый установщик сохранён на диске D: — **`D:\Kadr-Setup-1.3.1.exe`** (копия — `dist\Kadr-Setup-1.3.1.exe`). Права администратора не нужны: программа устанавливается в профиль пользователя.
 
-1. Запустите `D:\Kadr-Setup-1.3.exe`.
+1. Запустите `D:\Kadr-Setup-1.3.1.exe`.
 2. Отметьте нужные пункты. По умолчанию включены «Сделать „Кадр“ программой по умолчанию для изображений» и «Запустить „Кадр“ после установки»; ярлык на рабочем столе можно добавить отдельным пунктом.
 3. Нажмите «Установить», затем «Закрыть».
 
@@ -130,9 +131,9 @@ JPEG (`.jpg`, `.jpeg`, `.jpe`, `.jfif`), PNG, GIF, BMP, TIFF, ICO, WebP, AVIF, H
 Тихий режим (без окон):
 
 ```bat
-D:\Kadr-Setup-1.3.exe /S                  :: установка с параметрами по умолчанию (без запуска и ярлыка на рабочем столе)
-D:\Kadr-Setup-1.3.exe /S /desktop /launch :: с ярлыком на рабочем столе и запуском
-D:\Kadr-Setup-1.3.exe /S /nodefault      :: не менять ассоциации по умолчанию
+D:\Kadr-Setup-1.3.1.exe /S                  :: установка с параметрами по умолчанию (без запуска и ярлыка на рабочем столе)
+D:\Kadr-Setup-1.3.1.exe /S /desktop /launch :: с ярлыком на рабочем столе и запуском
+D:\Kadr-Setup-1.3.1.exe /S /nodefault      :: не менять ассоциации по умолчанию
 uninstall.exe /S                          :: удаление (добавьте /removesettings, чтобы удалить и настройки)
 ```
 
@@ -145,8 +146,20 @@ uninstall.exe /S                          :: удаление (добавьте 
 - Программа не делает сетевых запросов, не содержит телеметрии, рекламы и аналитики.
 - В `%APPDATA%\Kadr\settings.ini` сохраняются только настройки темы, интервала слайд-шоу, сортировки, список избранного и недавних файлов.
 - Установщик пишет только в профиль пользователя: файлы в `%LOCALAPPDATA%\Programs\Kadr`, ярлыки и записи реестра `HKCU` (регистрация программы, ярлыки удаления и выбор программы по умолчанию для изображений).
+- При первом сохранении WebP в `%LOCALAPPDATA%\Kadr\webp-<архитектура>` распаковываются встроенные в программу библиотеки кодирования WebP (`libwebp.dll`, `libsharpyuv.dll`).
 - Если при работе возникнет непредвиденная ошибка, её описание может быть записано в `%APPDATA%\Kadr\error.log`; файл никуда не отправляется.
 
 ## Лицензия
 
 Только для личного (некоммерческого) использования. Программа предоставляется «как есть», без каких-либо гарантий. Запрещены коммерческое использование, распространение и публикация программы или её копий, а также изменение и декомпиляция. Полный текст — в файле [LICENSE](LICENSE).
+
+### Компоненты третьих сторон
+
+Для кодирования изображений WebP используется библиотека [libwebp](https://chromium.googlesource.com/webm/libwebp) (© 2010 Google Inc., лицензия BSD-3-Clause):
+
+> Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+> 1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+> 2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+> 3. Neither the name of Google nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+>
+> THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS «AS IS» AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
